@@ -1,0 +1,44 @@
+Olympus PEN E-PL8 film-simulation firmware modification
+Copyright 2026 myxro
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains no Olympus / OM Digital Solutions firmware. The patch in patch/ stores only bytes written
+by this project; every byte of the official firmware is copied from the user's own copy of
+OLY_E_126_1100_0000_0000.BIN when the patch is applied. The official firmware is (c) OM Digital Solutions / Olympus.
+
+Developed with Claude (Anthropic's AI assistant).
+
+Prior work this project builds on (formats, methods and documentation; no code is copied unless stated):
+- Altsoph and mx3: the scrambled "OE" firmware container (byte inversion + 16-byte lane permutation, 32-bit
+  word-sum checksum). https://chdk.setepontos.com/d/2471-olympus-emjustylus-series-fw-analysis
+- fishcu/oly_fw_analysis (Apache-2.0; some files GPL-3.0 / DejaVu licence): PEN-F / E-M10 research, container
+  tools, MN103 tooling. https://github.com/fishcu/oly_fw_analysis
+- Caduceus for the OM System / Olympus PEN E-P7, by cakelesscoder (Apache-2.0): OSD format, bitmap "mode 3"
+  streams, E-P7 pipeline documentation. https://github.com/cakelesscoder/caduceus-ep7
+- om10mi-mods by Meghnus (code Apache-2.0, look data CC BY-NC-SA 4.0; reviewed only, no data used).
+  https://github.com/Meghnus/om10mi-mods
+
+Tools used but not included:
+- om-emu (MIT, "om-emu contributors"): the MN10300 / AM33 CPU core imported by the tests in emu/.
+  https://flatpanda.github.io/om-emu/  - download it yourself.
+- GNU binutils 2.45 (GPL-3.0), built for mn10300-elf: assembler, linker, objdump.
+
+Colour references (used to measure targets; none of their LUT / preset data is included here):
+- FUJIFILM Corporation, GFX ETERNA 55 3D LUTs (F-Log2 film simulations), distributed under Fujifilm's terms.
+- Stuart Sowerby, Fuji film simulation profiles (X-Trans III HaldCLUTs), via
+  do-hobby-account/lightcraft-fuji-profiles (scripts MIT; LUT data shared with credit).
+- YahiaAngelo/Film-Luts (MIT; the README disclaims ownership of the LUTs).
+- abpy/FujifilmCameraProfiles (CC BY-NC-SA 4.0) - cross-check only.
+- JanLohse/spectral_film_lut (MIT), peva3/EmulsionPresets (MIT), W-Mai/filmr (MIT),
+  Analog 35mm Film Simulation (CC0) - reviewed for KODAK GOLD.
+
+Fonts rendered into the frame pieces stored in the patch:
+- Inter (Rasmus Andersson) - SIL Open Font License 1.1
+- Liberation Sans - SIL Open Font License 1.1
+- Fira Sans - SIL Open Font License 1.1
+- DejaVu Sans - Bitstream Vera / DejaVu free licence
+
+Trademarks: Olympus, PEN, OM System, FUJIFILM, PROVIA, VELVIA, ASTIA, REALA ACE, ACROS, CLASSIC CHROME, ETERNA,
+KODAK and KODAK GOLD are trademarks of their respective owners. They are used only to name the looks; this
+project is not affiliated with or endorsed by any of them.
