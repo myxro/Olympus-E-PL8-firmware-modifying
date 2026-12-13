@@ -21,6 +21,6 @@ numbers (`v1`..`v23`, `p25`..`p131`) are the successive test builds.
 | [E-PL8_film_luts.md](E-PL8_film_luts.md) | film LUT sources and the calibration targets |
 | [E-PL8_art_menu_versions.md](E-PL8_art_menu_versions.md) | art versions II / III as ISO 400 / 800 |
 | [E-PL8_iso_lock.md](E-PL8_iso_lock.md) | ISO lock per art version on the ART dial |
-| [E-PL8_frame_date_strip.md](E-PL8_frame_date_strip.md) | Frame effect engine: Polaroid, Quartz Date, Film Edge, Light Leak, Expired Film, Halation, paper colours |
+| [E-PL8_frame_date_strip.md](E-PL8_frame_date_strip.md) | Frame effect engine: Instant (formerly Polaroid) frames, Quartz Date, Film Edge, Light Leak, Expired Film, Halation, paper colours |
 | [E-PL8_p121_effect_icons_languages.md](E-PL8_p121_effect_icons_languages.md) | effect icons for new values, CJK / Thai names |
 | [E-PL8_p122_strip_liveview.md](E-PL8_p122_strip_liveview.md) | 13-item effect strip, live view, olive Film Edge speed (p131 = release) |

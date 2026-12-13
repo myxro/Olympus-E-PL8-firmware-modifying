@@ -2,7 +2,7 @@
 
 A community firmware modification for the **Olympus PEN E-PL8 (firmware 1.1.0)** that turns the camera's 14 Art
 Filters into film looks inspired by Fujifilm's film simulations and Kodak Gold. It also adds a set of new
-in-camera art effects (Polaroid frames, Film Edge rebates, a date imprint, light leaks, expired film, halation)
+in-camera art effects (instant-film frames, Film Edge rebates, a date imprint, light leaks, expired film, halation)
 and documents the research and tooling behind it, so that others can study, reproduce and extend it.
 
 > **Unofficial project.** Not affiliated with, endorsed by or supported by OM Digital Solutions, Olympus,
@@ -14,6 +14,8 @@ and documents the research and tooling behind it, so that others can study, repr
 ## Contents
 
 - [What the mod does](#what-the-mod-does)
+- [Gallery](#gallery)
+- [What's new in p140](#whats-new-in-p140)
 - [Install](#install)
 - [Recovery](#recovery)
 - [How it works](#how-it-works)
@@ -55,7 +57,7 @@ outlines, Vintage colour overlay) are removed, so each slot behaves like a plain
 - **Versions = film speeds.** With the mode dial on ART, version I locks the camera to ISO 200, II to ISO 400 and
   III to ISO 800; the higher versions add film grain. In P/A/S/M (looks picked from the Picture Mode list) your
   own ISO setting is kept. PARTIAL COLOR is not locked.
-- **Calibration.** The looks were tuned over ten rounds of test shots against colour targets built from
+- **Calibration.** The looks were tuned over twelve rounds of test shots against colour targets built from
   Fujifilm's official film-simulation LUTs and Stuart Sowerby's measured X-Trans III profiles (relative to the
   camera's PROVIA look). KODAK GOLD was tuned by hand from published recipes, as no measured camera LUT exists.
 - **Names** appear in the menus, the Picture Mode list and the shooting screen in 29 languages; the Chinese,
@@ -73,8 +75,8 @@ replace stock effects that the looks no longer need.
 | Soft Focus | stock glow (renamed) | yes |
 | Pin Hole | stock vignette (renamed) | yes |
 | Light Leak | 16 light-leak looks (edges, corners, streaks, bursts, prism flare, haze), never the same twice in a row | yes (next look) |
-| Polaroid | white instant-film border with date, shooting settings, "Olympus E-PL8" and the film name | yes |
-| Polaroid Cream / Polaroid Black | the same frame on cream or black paper | yes |
+| Instant | white instant-film border with date, shooting settings, "Olympus E-PL8" and the film name | yes |
+| Instant Cream / Instant Black | the same frame on cream or black paper | yes |
 | Star Light | stock star filter | photo only |
 | Quartz Date | orange seven-segment date imprint (dd.mm.yyyy) | yes |
 | Film Edge | 35 mm negative rebate: sprocket holes, date, frame number, settings, "OLYMPUS E-PL8", film name | yes |
@@ -93,6 +95,44 @@ come from the camera.
 
 ---
 
+## Gallery
+
+Every film look and every effect on the same scene, straight out of the camera:
+**[open the full gallery →](GALLERY.md)**
+
+| PROVIA 200 | VELVIA | CLASSIC CHROME 200 | CLASSIC Neg. 200 |
+|---|---|---|---|
+| <a href="gallery/looks/01_provia_200.jpg"><img src="gallery/thumbs/01_provia_200.jpg" width="200" alt="PROVIA 200"></a> | <a href="gallery/looks/03_velvia.jpg"><img src="gallery/thumbs/03_velvia.jpg" width="200" alt="VELVIA"></a> | <a href="gallery/looks/12_classic_chrome_200.jpg"><img src="gallery/thumbs/12_classic_chrome_200.jpg" width="200" alt="CLASSIC CHROME 200"></a> | <a href="gallery/looks/14_classic_neg_200.jpg"><img src="gallery/thumbs/14_classic_neg_200.jpg" width="200" alt="CLASSIC Neg. 200"></a> |
+| **ETERNA 200** | **ACROS 200** | **KODAK GOLD 200** | **SEPIA 200** |
+| <a href="gallery/looks/17_eterna_200.jpg"><img src="gallery/thumbs/17_eterna_200.jpg" width="200" alt="ETERNA 200"></a> | <a href="gallery/looks/07_acros_200.jpg"><img src="gallery/thumbs/07_acros_200.jpg" width="200" alt="ACROS 200"></a> | <a href="gallery/looks/23_kodak_gold_200.jpg"><img src="gallery/thumbs/23_kodak_gold_200.jpg" width="200" alt="KODAK GOLD 200"></a> | <a href="gallery/looks/16_sepia_200.jpg"><img src="gallery/thumbs/16_sepia_200.jpg" width="200" alt="SEPIA 200"></a> |
+| **Instant** | **Film Edge** | **Light Leak** | **Quartz Date** |
+| <a href="gallery/effects/12_instant.jpg"><img src="gallery/thumbs/12_instant.jpg" width="200" alt="Instant"></a> | <a href="gallery/effects/16_film_edge.jpg"><img src="gallery/thumbs/16_film_edge.jpg" width="200" alt="Film Edge"></a> | <a href="gallery/effects/07_light_leak_5.jpg"><img src="gallery/thumbs/07_light_leak_5.jpg" width="200" alt="Light Leak"></a> | <a href="gallery/effects/15_quartz_date.jpg"><img src="gallery/thumbs/15_quartz_date.jpg" width="200" alt="Quartz Date"></a> |
+
+---
+
+## What's new in p140
+
+Changes since the first release (p131):
+
+- **ETERNA and CLASSIC Neg. colour now reach the photo.** Calibration rounds showed that edits to these two looks
+  changed nothing on the saved pictures. The cause was two firmware colour paths that had not been mapped:
+  - **ETERNA (Dramatic Tone slot):** a separate still-photo colour stage (0x469e53) is called last and overrides
+    every other colour setting for this slot. It sets the colour from its own ISO-interpolated table. That table now
+    holds ETERNA's recipe, which brings saturation down to about 0.65× PROVIA, like the Fuji reference, from 0.9×.
+  - **CLASSIC Neg. (Cross Process slot):** its hue list is recomputed from a per-stage table, so fixed hue lists had
+    no effect. A small hook now applies the hue correction after that step, which turns the sky from teal to a
+    pale blue.
+  - Both were found with marker test builds and per-pixel measurement against PROVIA. Details are in
+    [`docs/E-PL8_calibration.md`](docs/E-PL8_calibration.md).
+- **Polaroid → Instant.** The three frame effects are now called Instant, Instant Cream and Instant Black in all
+  languages, to stay clear of a trademark.
+- **Film Edge Olive.** If a band tile fails to decode, its area is now filled in, so the photo never shows through
+  the rebate.
+- The build tools now refuse any edit outside the firmware segments the camera actually loads. One test build
+  placed code there and froze the camera in live view; it never left testing.
+
+---
+
 ## Install
 
 You need the **official** E-PL8 firmware 1.1.0 file `OLY_E_126_1100_0000_0000.BIN` (66,060,288 bytes,
@@ -103,10 +143,10 @@ project wrote and copies everything else from your own file.
 1. Install Python 3.8 or newer (no extra packages are needed to apply the patch).
 2. Build the firmware image:
    ```
-   python3 tools/epl8_delta.py apply OLY_E_126_1100_0000_0000.BIN patch/epl8_p131.epl8patch E1269999.BIN --sd sd/
+   python3 tools/epl8_delta.py apply OLY_E_126_1100_0000_0000.BIN patch/epl8_p140.epl8patch E1269999.BIN --sd sd/
    ```
    The tool refuses any input that is not the official 1.1.0 file and checks the result against the published
-   SHA-256 (`10c0a42867ab9efe9b90e62758994f7fa7f9f12da7d8b196fde67150b4803e46`) before writing it.
+   SHA-256 (`3c23c8125c62e0c7006cb08d8822c1ba478c224c1754e6173f79d1421da2c6ff`) before writing it.
 3. Format an SD card **in the camera**, then copy the folder `sd/DCOLYMP` to the card's root
    (`DCOLYMP/E1269999.BIN`).
 4. Charge the battery fully. Set the mode dial to **P**.
@@ -152,7 +192,8 @@ The work is documented in detail in [`docs/`](docs/). In short:
 ## Repository layout
 
 ```
-patch/        epl8_p131.epl8patch — the release patch (+ SHA256SUMS)
+patch/        epl8_p140.epl8patch — the release patch (+ SHA256SUMS)
+gallery/      sample photos of every look and effect (see GALLERY.md)
 tools/        epl8_delta.py — applies / creates patches against the official firmware
 toolkit/      epl8fw library + CLIs: unpack / repack, inspect, string and bitmap patching, checksum, self-test
 src/frame/    MN10300 assembly of the frame / effect engine (fx.s, fx.ld) and the piece generators (Python)

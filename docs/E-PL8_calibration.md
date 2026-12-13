@@ -3,7 +3,7 @@
 Tags: [V] verified on the file / by measurement, [I] inference, [H] user's camera.
 
 ## Input
-- Round 1: 28 test shots PB300001..28 (user's Downloads\test pictures), same scene (park from a balcony), all **1/100 s f/16 ISO 200, EV 0, AWB**, taken within 4 min in menu order ART1 I .. ART14 III [V EXIF]. Frames are aligned within a few px (tripod/rail).
+- Round 1: 28 test shots PB300001..28 (user's test pictures), same scene (park from a balcony), all **1/100 s f/16 ISO 200, EV 0, AWB**, taken within 4 min in menu order ART1 I .. ART14 III [V EXIF]. Frames are aligned within a few px (tripod/rail).
 - Targets = the user's sheets `Olympus_E-PL8_Fujifilm_Film_Recipes.pdf` / `..._Fujifilm_and_Kodak_Recipes.pdf` (Downloads): each film look = an Olympus Picture Mode + C/S/Sh + gradation + WB shift (PROVIA Natural 0/0; Velvia Vivid C+1 S+2 Daylight A+1; ASTIA Portrait C-1 S+1 B+1; REALA ACE Natural Grad Auto (contrast locked at 0; sheet 2: "Tone Curve Highlights -1 for C-1"); PRO Neg Hi Natural Low Key C+1 S-1 A+1; PRO Neg Std Portrait S-1; CLASSIC CHROME Muted C-2 S-2 A+2; CLASSIC Neg Natural C+2 S-1 A+3 G-2; ETERNA Muted Auto S-1 A+1 M+1; ETERNA BLEACH Muted Low Key C+2 S-2(-3); ACROS Monotone C+2 Sh+2 Grad Normal; SEPIA Monotone sepia C0).
 - User's idea (2026-11-30): **II variants = the ISO-400 version, III = the ISO-800 version** of the same look (like KODAK GOLD 200/400/MAX). ETERNA blk and PARTIAL COLOR keep their own meaning.
 
@@ -32,7 +32,7 @@ Builder p58/build_p58.py (+ cal/design.py, p58/frame.py, p58/stripcode58.py); 75
 ## p58 RESULTS [H, 2026-11-30]
 - Polaroid frame with date / settings / model correct in 3:2, 1:1, 3:4, 16:9 and 4:3.
 - **PROVIA vs the user's P-mode shot** (#6, presumably Natural) on the same 4:3 window: luma within 1-3 levels, chroma 7.7 vs 7.6 [V cal/ref58.py]. i-Enhance (#7) ~17 % more saturated.
-- **Round 2** (Downloads\test pictures 2, PB300008-35 = ART1 I .. ART14 III, 4:3, P/auto 1/320 f/7.1 ISO 200 except ART3 I/II, ART4, ART5 I/II at 1/250 = +1/3 EV: light change or the filters' own exposure bias, unknown) vs P Natural [V cal2/m2.py, stats2.json]: all modes work, no faults; **ACROS on the plain route works** (mono, fine grain 2.8, no vignette, I = II); grain on every II variant and PRO Std III (sky noise 2.8 vs 0.4); PROVIA II tone = PROVIA I; SEPIA shadows normal; tones follow the recipe curves (ASTIA soft / lifted, C.CHROME flat, C.NEG / PRO Neg Hi / E.BLEACH darker). Foliage chroma vs Natural 5.4: PROVIA I 4.9, II 3.9, VELVIA 7.8 (target ≈ 7.9), ASTIA 3.3 (target 6.5), REALA 5.3, PRO Std 3.7 (target 5.3), C.CHROME 4.6 (3.9), C.NEG 7.0-7.4 (4.9), ETERNA 8.2 (4.4), E.BLEACH 6.8 (≈ 3.2), PRO Neg Hi 7.9 (4.9). REALA sky L* 88.6 vs Natural 74.9 (Light Tone upstream). C.CHROME sky chroma 6.3 vs Natural 17.4. C.NEG sky hue 211-219 (teal) vs 253 - not changed by halving the row offsets, so it comes from somewhere else in the Cross Process key. (The round-2 P Natural reference was a separate shot, so the bright-object bins of the round-2 maps mix moving cars.)
+- **Round 2** (test pictures 2, PB300008-35 = ART1 I .. ART14 III, 4:3, P/auto 1/320 f/7.1 ISO 200 except ART3 I/II, ART4, ART5 I/II at 1/250 = +1/3 EV: light change or the filters' own exposure bias, unknown) vs P Natural [V cal2/m2.py, stats2.json]: all modes work, no faults; **ACROS on the plain route works** (mono, fine grain 2.8, no vignette, I = II); grain on every II variant and PRO Std III (sky noise 2.8 vs 0.4); PROVIA II tone = PROVIA I; SEPIA shadows normal; tones follow the recipe curves (ASTIA soft / lifted, C.CHROME flat, C.NEG / PRO Neg Hi / E.BLEACH darker). Foliage chroma vs Natural 5.4: PROVIA I 4.9, II 3.9, VELVIA 7.8 (target ≈ 7.9), ASTIA 3.3 (target 6.5), REALA 5.3, PRO Std 3.7 (target 5.3), C.CHROME 4.6 (3.9), C.NEG 7.0-7.4 (4.9), ETERNA 8.2 (4.4), E.BLEACH 6.8 (≈ 3.2), PRO Neg Hi 7.9 (4.9). REALA sky L* 88.6 vs Natural 74.9 (Light Tone upstream). C.CHROME sky chroma 6.3 vs Natural 17.4. C.NEG sky hue 211-219 (teal) vs 253 - not changed by halving the row offsets, so it comes from somewhere else in the Cross Process key. (The round-2 P Natural reference was a separate shot, so the bright-object bins of the round-2 maps mix moving cars.)
 
 ## Build p59 (on p58) - SHA b78e1bf6070140eb8e944c417b6fda6d1ab8fc7eb852423678c66dd84542f183
 Builder p59/build_p59.py, edits in p59/p59_edits.json (431 bytes of main; OSD and COMMON unchanged).
@@ -52,7 +52,7 @@ Builder p59/build_p59.py, edits in p59/p59_edits.json (431 bytes of main; OSD an
 Builder p60/build_p60.py (+ cal3/reala_fix.py), edits p60/p60_edits.json; only 70 bytes of main changed (0x5b6410..0x5b649c), OSD and COMMON identical [V].
 - REALA ACE LUT 0x5b640e entries 1..71: output-domain correction F(REALA → Natural) from the round-3 ground, blended into identity above output 50-70, slope capped at 9 per step (stock maximum is 9: 0x5b880e / PROVIA II), knee smoothed with a cubic Hermite to input 40. New values at 0, 8, 16 .. 72: 0, 60, 99, 127, 148, 172, 200, 225, 248, 279 (p59: 0, 33, 66, 98, 130, 163, 195, 226, 250, 279). Simulated on the round-3 frame: ground luma p2/p10/p25/p50 = 8.5/23.1/32.6/42.0 vs Natural 15.0/24.1/32.8/42.1 (p59 4.2/14.7/25.9/38.9).
 
-## Round 4 (p60 on the camera, inferred) [H, 2026-11-30, Downloads\test pictures 3]
+## Round 4 (p60 on the camera, inferred) [H, 2026-11-30, test pictures 3]
 - 7 frames PB300001-07, all **M 1/320 f/5.0 ISO 200, AWB, no WB shift**, 2 min in total; frames identified from the Olympus maker notes (CameraSettings 0x2020: 0x520 PictureMode, 0x521 sat, 0x523 contrast, 0x50f gradation, 0x529 ArtFilter, 0x52f ArtFilterEffect = the exact variant) [V cal4/mn.py]: 1 Portrait C-1 S+1, 2 **ASTIA II** (Pale&Light, effect 15 = II; grain 2.8), 3 Natural, 4 REALA (Light Tone), 5 Vivid C+1 **S0** (not S+2), 6 VELVIA (Soft Focus), 7 Natural again.
 - Light drift between the two Natural frames (90 s): sky chroma ×1.07, ground ×0.88, neutral objects b* +1.1, and a band of distant mid tones (luma 60-125) changes by up to 12 levels → that band is ignored; error bar for pair ratios ≈ ±10 %.
 - Method [V cal4/m4b.py]: chroma = |Cb + iCr| of the JPEG (the camera's gain acts there; Lab chroma is tone-dependent), median ratio test/reference per region (sky; ground restricted to luma 40-140 where tones agree) and per CbCr hue sector; recipe WB shifts simulated on the reference (sRGB-linear R/B gains: B+1 → sky ×1.10, ground ×0.91; A+1 → sky ×0.90, ground ×1.09; the in-camera tint effect on neutrals looks ~2× this model). A complex affine fit with a WB offset is ill-conditioned on this near-neutral scene (not used).
@@ -66,7 +66,7 @@ Builder p61/build_p61.py, edits p61/p61_edits.json; 12 bytes of main, OSD and CO
 - REALA sat 0x5c12f0 → [−40, −41, −20, 25, 25, −20] (R ×0.72, Y ×0.70, C/B ×1.25); REALA has its own list (single reference 0x475303), gain stays on the shared default word 0x5c146a.
 - Expected (linear model, confirmed by the p58 → p59 sky change ×1.89 vs ×1.94 predicted): ASTIA sky 1.01, ground R 0.98 / Y 0.99 of target; REALA ground 1.00-1.04, sky 0.97 of Natural.
 
-## Round 5 (p61 on the camera) [H, 2026-11-30, Downloads\test pictures 4]
+## Round 5 (p61 on the camera) [H, 2026-11-30, test pictures 4]
 - 16 frames, all **M 1/320 f/5.0 ISO 200, AWB, no WB shift**, 17:09-17:15 camera time (dusk; the camera clock runs ~1 h ahead). Maker notes [V cal5/mn5.py]: 1 Natural → 2 PROVIA I; 3 Portrait **S+1** → 4 PRO Std **III**; 5 Muted C-2 **S0** → 6 C.CHROME **II**; 7 Natural C+2 S0 → 8 C.NEG **II**; 9 Muted → 10 ETERNA **blk** (Dramatic Tone II, mono); 11 Muted C+2 S0 → 12 E.BLEACH **II**; 13 Natural C+1 S0 (Normal gradation) → 14 PRO Neg Hi **II**; 15 ASTIA II, 16 REALA. The art menu remembers the last variant per filter (II/III from round 2). The Olympus ArtFilterEffect tag (0x52f, first value) names the exact variant.
 - Conditions: the ground is almost black (median L* 3-9), the framing moved between groups (wrap-around alignment put ground rows into the sky - fixed by pairwise crop alignment), and the sunset clouds change between frames; at fixed exposure the light fell ~7 %/min on the ground. Usable: static ground tones, sky statistics per frame (blue-sky / warm-cloud pixels by CbCr hue, mean |CbCr|), static white objects for WB [V cal5/m5b.py]. Pair-to-pair sky-chroma noise ≈ ±15 %.
 - Sky chroma also falls with higher contrast (Natural C0 / C+1 / C+2: 13.9 / 12.2 / 10.8, not monotone in time) → the tone stage does affect CbCr; compare modes only against references with the same contrast.
@@ -92,7 +92,7 @@ Builder p63/build_p63.py, edits p63/p63_edits.json (21 edits, 3625 bytes of main
 - **WB tint picker extended** (no free compare slot left in 0x479c30): the no-tint fall-through 0x479c7e `bra 0x479c88` → `jmp 0x37cef0` and the ETERNA `beq` 0x479c4a → 0x479c7e. Cave-2 handler 0x37cef0..0x37cf3f: ETERNA 0x0101006d → 0x5c0c34 (as before); **C.NEG I/II 0x0101006b / 0x0102006b → 0x37cf50 = 272/248 (A+3 G-2)**; **PRO Neg Hi I/II 0x01010078 / 0x01020078 → 0x5c0c3c = 260/252 (A+1, VELVIA's pair)**; else a0 = 0 → 0x479c8a. Emulated (emu/t_tint.mjs, callAt 0x479c30 → 0x479cb0): every existing key keeps its pair (ASTIA 252/260, ETERNA 264/256, C.CHROME 264/248, VELVIA 260/252), the four new keys get theirs, PROVIA / ETERNA blk / P Natural stay 256/256.
 - **CLASSIC Neg teal sky - cause** [V file + round 2/5]: the Cross Process RGB gamma rows 4-6 / 8-10 (per channel, applied before the luma LUT) clip R at 1023 from input 192 while B stays ≤ 958-987: bright tones turn yellow-green (round-2 clouds b* +2.6 vs Natural −4.5) and bright blue sky loses blue → cyan (hue 211-219 vs 253); mid tones are nearly neutral (dusk white objects showed no warmth). **p63 sets all 12 C.NEG rows (normal + variant) to the standard row 0** (0x5ace04 / 0x5ad004), the C.NEG I/II luma LUTs (0x5b6c0e / 0x5b8a0e, one reader each) to the Natural C+2 curve 0x5b4e0e, and its own gain words 0x37ced0 191 → 253 (Natural S-1), and does A+3 G-2 with the raw WB tint above. C.NEG keeps the default lists 0x5c11b8 (≈ Natural). So C.NEG = the recipe Natural C+2 S-1 A+3 G-2 without the cross-process curves.
 
-## Round 6 (p69 on the camera) [H, 2026-12-01, Downloads\test pictures 5] - first round against the Fuji-camera LUT targets
+## Round 6 (p69 on the camera) [H, 2026-12-01, test pictures 5] - first round against the Fuji-camera LUT targets
 - 30 frames, overcast with some sun, tripod; first = P Natural (cloudy WB), last = P Natural (auto WB); maker notes read for
   every frame (0x529 / 0x52f exact variant, WB) [V cal6/mn6.py, meta6.json]. Frames aligned to the PROVIA I frame 0010 (ECC
   translation); masks: flat areas, sky above row 385.
@@ -135,7 +135,7 @@ to p69; block checksums OK; ISO-lock cave unchanged) [V]. Package /path/to/works
 - Risks: only tables changed (no code); the luma and RGB rows are monotonic. Worst case = a look that is off in colour, not a hang.
   Recovery as always: battery out, dial to P, reflash p69 (or the stock restore card).
 
-## ACROS colour filters (Downloads\test pictures 6, p69 on the camera) and build p71 [2026-12-01]
+## ACROS colour filters (test pictures 6, p69 on the camera) and build p71 [2026-12-01]
 - 3 frames PC010001-03, 13:23, ACROS I (Grainy Film I) with the camera's own B&W colour-filter art effect: maker note 0x52f entry
   0x8060 = 1 / 3 / 4 = Yellow / Red / Green (0 = none, 2 = Orange) [V cal7/mn7.py]. The same overcast scene, framing moved 4-13 px,
   30 min after round 6 - so absolute comparisons with the round-6 PROVIA / plain ACROS frames are confounded; the scene chroma is
@@ -164,7 +164,7 @@ Package /path/to/workspace/epl8_SD_p71.zip (contains all of p70). Chart: cal7/ac
   darker than Fuji's ACROS (fit vs PROVIA: Cr +0.88, Cb +0.70 per level vs Fuji +0.22 / +0.01; the model shows greens −12..−18).
   Filter 0 uses no matrix; a fix needs a code hook at 0x474330 (would also change P-mode Monotone with filter off).
 
-## Round 7 (p70/p71 on the camera) [H, 2026-12-01 13:44-13:48, Downloads\test pictures 7]
+## Round 7 (p70/p71 on the camera) [H, 2026-12-01 13:44-13:48, test pictures 7]
 - 33 frames, same overcast scene (no blue sky), program AE (1/250 f/7.1 ISO 200 for most; II / III at ISO 400 / 800 = equal
   exposure, so the ISO lock works; **C.NEG I and ETERNA got f/6.3 = +1/3 EV** from AE): 1 P Natural, 2 PROVIA I (base), 3 II,
   4 VELVIA, 5/6 ASTIA I/II, 7 REALA, 8 ACROS I plain, 9/10/11 + Ye / R / G, 12 ACROS II, 13-15 PRO Std I-III, 16/17 C.CHROME I/II,
@@ -235,7 +235,7 @@ checksums OK; ISO-lock cave unchanged). Package /path/to/workspace/epl8_SD_p72.z
 - C.NEG teal sky source; PRO Neg Hi WB A+1; grain strength per variant; C.CHROME II grain; KODAK GOLD vs the sheet.
 - User request: E-P7 "advanced tone curves". Feasible subset: let the stock Highlight/Shadow tone control act in ART modes.
 
-## Round 8 (camera on p73 = p72's colour, user 2026-12-01 19:36) [H, 2026-12-01 16:18-16:23, Downloads\test pictures 8]
+## Round 8 (camera on p73 = p72's colour, user 2026-12-01 19:36) [H, 2026-12-01 16:18-16:23, test pictures 8]
 - 32 frames, same view, blue sky with clouds, low sun (sunset ~16:40): 1 PROVIA I, 2 II, 3 VELVIA, 4/5 ASTIA I/II (maker note also
   carries art effect 0x8081 = Blur L&R: identity, no effect), 6 REALA, 7 ACROS I, 8/9/10 + Ye / R / G, 11 ACROS II, 12-14 PRO Std I-III,
   15/16 C.CHROME I/II, 17/18 C.NEG I/II, 19 SEPIA, 20 ETERNA, 21 ETERNA blk, 22/23 E.BLEACH I/II, 24/25 PRO Neg Hi I/II, 26-28 GOLD,
@@ -258,7 +258,7 @@ checksums OK; ISO-lock cave unchanged). Package /path/to/workspace/epl8_SD_p72.z
   and the soft ETERNA blk (p74) is still untested. p76 is built on p74 and carries it: next test = one ETERNA blk (ART10 II) frame
   next to an ETERNA frame.
 
-## Round 9 - ETERNA blk on the camera (p85) [H, 2026-12-02 20:18, Downloads\test pictures 11]
+## Round 9 - ETERNA blk on the camera (p85) [H, 2026-12-02 20:18, test pictures 11]
 - 2 frames, kitchen at night (tungsten), 14 mm 1/2 s f/3.5 ISO 200, 11 s apart, same framing: PC020034 = ETERNA (ArtFilterEffect 20 =
   Dramatic Tone I), PC020035 = ETERNA blk (32 = Dramatic Tone II, mono, colour filter / tint entries 0x8060 / 0x8070 = 0 = none).
 - **ETERNA blk luma vs ETERNA, binned by ETERNA luma** (frames aligned, 576x384 box-downsampled): 27 > 31, 49 > 52, 78 > 78, 113 > 109,
@@ -266,7 +266,7 @@ checksums OK; ISO-lock cave unchanged). Package /path/to/workspace/epl8_SD_p72.z
   ETERNA 25/52/94/155/252, ETERNA blk 26/54/88/149/252. **The p74 soft ETERNA blk works as designed; no change.**
 
 
-## Round 10 (camera on p86 = p72/p74 colour) [H, 2026-12-03 16:38-16:42, Downloads\test pictures 12]
+## Round 10 (camera on p86 = p72/p74 colour) [H, 2026-12-03 16:38-16:42, test pictures 12]
 - 28 frames PC030003-30, same view as round 8, clear sky at sunset (blue above, orange glow at the horizon), every frame at the
   PROVIA I exposure (1/250 f/6.3 ISO 200; II / III at ISO 400 / 800 = equal EV): 3/4 PROVIA I/II, 5 VELVIA, 6/7 ASTIA I/II, 8 REALA,
   9/10 ACROS I/II, 11-13 PRO Std I-III, 14/15 C.CHROME I/II, 16/17 C.NEG I/II (Quartz Date stamp, masked), 18 SEPIA, 19 ETERNA, 20 ETERNA
@@ -316,3 +316,182 @@ Builder p90/build_p90.py, design cal10/d10.py (80 % of the log step for chroma, 
   builds should call it the same way). p91 SHA ddc4f2ca77abc9512e7db044ad99b00e68d853622987ab54fd07dc68862926a2.
 - Still open: E.BLEACH's real stock gain (RAM pointer table 0x6048d564); C.NEG shadows slightly cool (Cb +2.2 vs +1 for other looks,
   sunset shade) and its orange glow 1.4x after the gain; ACROS filters (no frames this round); C.CHROME blue-sky luma +7..+11.
+
+## Round 11 (camera on p131) [H, 2026-12-09 14:04-14:08, Test pictures 33]
+- 29 frames PC090001-29, same view as rounds 8 / 10, clear sky at noon. 1 P i-Enhance, 2/3 PROVIA 200/400, 4 VELVIA, 5/6 ASTIA, 7 REALA,
+  8/9 ACROS, 10-12 PRO Std 200/400/800, 13/14 C.CHROME, 15/16 C.NEG, 17 SEPIA, 18 ETERNA, 19 ETERNA blk, 20/21 E.BLEACH, 22/23 PRO Neg Hi,
+  24-26 GOLD, 27-29 PARTIAL. M 1/400 f/8 ISO 200; 400s 1/500 f/9 (+1/3 EV), 800s 1/800 f/11. PRO Std slot still had **Halation** on
+  (maker note 0x80a1): frame 10 shows a pink glow in the bright sky near the sun (look A/B), 11/12 drew look C (no stamp).
+- Tools workspace/cal11 (load11 = load10 on base 0002, c11 / m11 = c10 / m10 with HZ 386, frame 10 sky right half / lower sky masked).
+- Sky chroma vs target: PROVIA 400 1.06, VELVIA 0.93, ASTIA I 0.87 / II 0.89, REALA 0.88, PRO Std 0.90-0.92, C.CHROME 0.86 / 0.84,
+  **C.NEG 1.07 (was 1.55; hue -8, B 1.34x -13 deg)**, **ETERNA 1.39 (was 1.47; hue +8)**, **E.BLEACH 1.01 (was 1.65; hue +8..+9)**,
+  PRO Neg Hi 0.82. Unchanged looks run ~10 % lower than at round 10's sunset -> scene dependence; steps halved.
+- Tone: C.CHROME sky +9..+12 (ground 80-130 -4..-8), ACROS sky -3..-4 (p90 overshoot), SEPIA -5, others within ±4 except E.BLEACH -5..-7.
+- **ETERNA does not follow its tables [V emu + H]:** p90 gave it gain 191 (hash slot 0x5d4100) and hue C/B +4; emulator (t_cal11: gain fn
+  0x4761a3 via 0x47647b, list switch 0x4751cd) resolves ETERNA to sat 0x37ced4 [-79,-65,-76,-63,-61,-73], hue [1,-7,-3,13,14,10], gain 191 -
+  that would make it ~0.2x PROVIA, yet it measures ~0.9x PROVIA with unchanged hue. Second caller of 0x4761a3 at 0x4695ed (param builder
+  0x469586) rewrites the object key to 0x0002 (picture mode) before the gain lookup. ETERNA's still colour must come from a path that
+  does not use the art key's gain: to trace. (Its lists sit below the ~-60 hardware floor found in round 7, so list cuts cannot help;
+  only a working gain route can.)
+
+## Build p132 (on p131) - SHA 7a0db35279e4388ef55cecf5e2028e582990558bd2add1aad143f934039f0960 (zip 29e47913...), NOT camera-tested
+Builder workspace/p132/build_p132.py, design cal11/d11.py (STEP 0.5). Main only (447 bytes), OSD / COMMON = p131.
+- PRO Neg Hi I/II sat 0x5c13f0 [-30,-22,-27,12,12,-27] -> [-30,-16,-27,24,24,-27]; E.BLEACH hue 0x5c1414 C/B 5 -> 9;
+  C.NEG hue (own case) flag set [-2,0,0,-2,-2,0] -> [-2,0,0,-5,-6,0], flag clear [-2,5,0,-2,-4,0] -> [-2,5,0,-5,-8,0];
+  C.CHROME luma LUT 0x5b6a0e (sky output -6..-8, low mid +3: 96 402->413, 160 680->649, 192 790->766, 224 906->895);
+  ACROS I / II LUTs 0x5b920e / 0x5b940e highlights +2 (160 615->622, 192 744->752).
+- Checks [V]: emulator t_cal132: only C.NEG / E.BLEACH / PRO Neg Hi change (34 other key/flag cases identical); each edited curve is
+  referenced once (0x477075 C.CHROME, 0x47706c ACROS I, 0x4770c4 ACROS II).
+
+## Round 12 (camera on p132) [H, 2026-12-09 14:26-14:30, test pictures 34] + effect set
+- Frames 1-29 = the round-11 order again (PRO Std without Halation); frames 30-41 = PROVIA 200 with each effect in menu order (Soft
+  Focus, Pin Hole, Light Leak, Polaroid Cream, Polaroid, Polaroid Black, Star Light, Quartz Date, Film Edge, Olive, Expired, Halation).
+- Tools workspace/cal12 (= cal11 on the new frames). Sky chroma r11 -> r12: C.CHROME I/II 0.86 / 0.84 -> 0.78 / 0.78 and sky luma
+  +9 / +12 -> +7 / +9 (LUT edit works); ACROS sky -3.7 / -3.4 -> -2.8 / -1.6 (works); E.BLEACH hue +8.2 / +8.9 -> +5.3 / +5.9 (half the
+  planned move); **C.NEG hue -8.0 -> -7.6 (own-case hue lists still without visible effect)**; **PRO Neg Hi 0.82 -> 0.79 (C/B list
+  12 -> 24 without effect)**; ETERNA 1.40 -> 1.29 (unchanged tables). Unchanged C.NEG chroma moved 1.07 -> 0.91 between the sets
+  (20 min apart): session noise ±10-15 %, so finer chroma tuning needs same-session references.
+- Effect set: all fine except **frame 39 Film Edge Olive: left top band tile missing** (photo shows through; the right tile drawn) =
+  a band-tile decode failing after submission (no fallback before p133).
+
+## Build p133 (frame45 + ZRF, then the p132 table edits) - SHA 5db603500bfb4be0a8ec700cfdf6b40c235044b6f0f736ba6a06372e375f8983 (zip e179cc74...)
+- ZRF (c8): after each ZR band-tile GLB, if DC.fl (decode failed) -> mask rows DC.y .. +h of columns DC.x .. +w set to 0 by one DMA
+  fill per column (mask base entry+92, bytes per column entry+102). Builders workspace/p133/base_p133.py (= p131 builder) +
+  build_p133.py (d11 edits). Emulator: frame suite ALL OK incl. "failed band tile -> 2304 mask column fills"; strip / hal / prow /
+  name OK; colour lookups identical to p132 (44 cases).
+
+## p134 PROBE (on p133) - SHA 029ccc57dfc39314eebaf2d1ea9fcda686f4a3d6d2f662c91d7e717278e8dfb3 (zip 487d759c...) [2026-12-13]
+- Keeper part: effect names Polaroid / Polaroid Cream / Polaroid Black -> **Instant / Instant Cream / Instant Black** (user 2026-12-13,
+  trademark), strings 767 / 2139 / 1626 / 1629 / 1630 / 1631 in all 34 tables (zh-CN 即时成像, zh-TW 即時成像, ja インスタント, ko 인스턴트,
+  th อินสแตนต์; only glyphs each table already had). Stock Thai 2173 (Photo Story "Instant" frame, Olympus's own โพลารอยด์) untouched.
+- Markers (why do C.NEG hue, PRO Neg Hi sat and ETERNA gain / hue not react on the camera while the emulator resolves them?):
+  C.NEG I / II own-case hue lists 0xd207c0 / 0xd207cc = +40 all sectors; PRO Neg Hi sat 0x5c13f0 = -55 all; ETERNA hue 0x37cee0 = +40 all
+  and gain slot 0x5d4100 -> VELVIA handler 0x476248 (366 vs 191). Emulator t_cal134: only those three looks differ (36 cases identical).
+- Test: indoor colourful scene, same framing: PROVIA 200 (reference), C.NEG 200 and 400, PRO Neg Hi 200, ETERNA 200. A strong hue turn /
+  grey-out / ~2x saturation means the table is read; no change means the look's colour comes from elsewhere.
+
+## p134 probe RESULT [H, 2026-12-13 12:14, test pictures 35] - the colour-path bug found
+- 5 frames, indoor, tripod, 1/40 f/3.5: 1 PROVIA 200, 2 C.NEG 200, 3 C.NEG 400, 4 PRO Neg Hi 200, 5 ETERNA 200 (Instant names OK).
+- Per-pixel vs PROVIA (CbCr chroma ratio / hue shift by CbCr sector): **C.NEG 0.63x, no +60 deg turn** (sector shifts -15..+4) -> its own
+  list-switch case was never used; **PRO Neg Hi 0.44-0.51x evenly** -> its lists ARE read; **ETERNA 0.90x, hue unchanged, no 2x** ->
+  neither its lists nor its gain slot are used. ETERNA 0.90x = default gain 256 x default lists vs PROVIA (264, [-8,-8,-12,10,10,-12]).
+- **Cause [V objdump]:** the list dispatcher 0x47517a uses the art key only when (a) no override object at ctx+956 (set from job+5024 only
+  for picture mode 7) and (b) **obj+56 & 0x602006**; else 0x4754f1: Cross Process keys (0x0101006b / 0x0102006b) take a branch with lists
+  0x5c1338 / 0x5c1344 (shared with PARTIAL COLOR) + per-stage table ctx+212, every other key gets no lists. 0x4754f1 also runs after the
+  keyed lookup (common later stage). The gain caller 0x47644f (called right after, 0x477ccb / 0x477cd2) gates on **obj+56 & 0x2000806**
+  (else 0x47648c, no art gain); the gain function takes the key from ctx+8..11. ETERNA's develop jobs pass neither gate; C.NEG's pass
+  the gain gate only. Earlier emulator checks entered at 0x4751cd / 0x47647b, after both gates - so they could not see it.
+
+## Build p135 (on p133 + p134's OSD) - SHA 2fc2a97cce1ea7916a2506bd2516447caf70fa218d0c7ca46f7995bb179b8f9b (zip 8266ab69...), NOT camera-tested
+Builder workspace/p135/build_p135.py + etfix.s / etfix.ld (61 bytes at c2 0x623780).
+- ETL: 0x4751b8 (stock `btst 0x602006,d0; bne 0x4751c3; jmp 0x4754f1`) -> jmp ETL: flags or key 0x0101006d -> keyed 0x4751c3, else
+  0x4754f1. (A first version patched 0x4754f1 itself and looped for ever in the emulator, because 0x4754f1 is re-entered after the keyed
+  lookup - caught by the new full-entry test before any flash.) ETG: 0x476469 -> flags & 0x2000806 or key 0x0101006d -> gain lookup.
+- ETERNA first real colour: gain 191 (slot 0x5d4100 -> 0x37cea0), sat 0x37ced4 [-17,-17,-21,-1,-1,-21] (~0.65 x PROVIA = Fuji
+  ETERNA), hue 0x37cee0 [0,0,0,5,5,0] (sky +8 deg).
+- C.NEG: Cross Process branch hue immediate 0x47551c -> 0xd207cc [-2,5,0,-4,-5,0] (stock 0x5c1344 + sky -4 / -5); 0xd207c0 [-2,0,0,-4,-5,0].
+- Names: Instant / Instant Cream / Instant Black (OSD = p134). PRO Neg Hi lists = p133.
+- Checks [V]: emu t_et135.mjs runs the real calls 0x477ccb / 0x477cd2 with obj+56 = 0 and = 2 for 7 keys: only ETERNA (flags 0: lists
+  0x37ced4 + gain 191, returns normally) and C.NEG (flags 0: branch hue 0xd207cc) differ from p133. Frame / strip / name suites OK.
+- Test: indoor like test pictures 35 (PROVIA 200, C.NEG 200, ETERNA 200; expected ETERNA ~0.65 x PROVIA, C.NEG blues turned ~6 deg toward
+  blue), then the outdoor calibration round.
+
+## p135 RESULT [H, 2026-12-13 12:28, test pictures 36] - no change from p134
+- 1/2 PROVIA 200, 3 C.NEG 200, 4 ETERNA 200 (indoor). ETERNA still 0.90 x PROVIA (default gain x default lists), C.NEG blue sector still
+  -13..-14 deg: identical to the p134 probe. (Not confirmed that p135 was flashed - both builds show the Instant names.)
+
+## Why p135 could not act [V objdump + emulator, 2026-12-13]
+- **C.NEG (Cross Process key 0x6b):** the no-flag branch 0x4754f1 starts from the hue immediate (0x47551c) but, whenever the per-stage
+  table ctx+212 exists and the stage is not 0x40, replaces it with a hue list interpolated from that table (0x479a44 / 0x4799bc ->
+  0x434165 or 0x434177, result in the frame buffer sp+72). Only the sat immediate 0x5c1338 is always used. So every C.NEG hue edit since
+  p90 (own case, immediate) was overridden on the camera. Emulator t_cnh136: with a fake interpolated list, p135 passes it unchanged.
+- **ETERNA (Dramatic Tone key 0x6d) is a two-pass look** like Key Line (0x77 = E.BLEACH): predicate 0x45054a and stage setter 0x477d97
+  name exactly 0x6d / 0x77. Job dispatcher 0x4727fc: job type 0/14 -> builder 0x477c39 (first colour pass: 0x47517a lists, 0x47644f
+  gain); job type 3 -> 0x477d04, which (ctx+586 == 0) runs a second colour pass: lists 0x47560f, gain 0x47648f. Stock 0x47560f / 0x47648f
+  give Key Line I/II (stages 0x504 / 0x505) lists 0x5c13d8 / 0x5c13e4 and gain 0x5c1472 (292); **every other key, ETERNA included,
+  gets cleared lists + default gain (256)** - the exact "0.90 x PROVIA" measured. (ctx+586 != 0 -> default colour path 0x475160 /
+  0x476436.) 0x4728ed (default colour in the first pass) is true only for ctx+1059 in {1,2} and source type 0xa200 / 0xa600.
+- ctx+956 colour override = job+13088 (set when job+5024 / job+4988 holds a handle, 0x460c9f / 0x46103f).
+
+## Build p136 (on p135) - SHA 3e3a52796308eb0e0204ca191fb35b44a1348d890140fd1e735d811985d4b8aa (zip e5ecbfb1...), NOT camera-tested
+Builder workspace/p136/build_p136.py + fix136.s / fix136.ld (178 bytes at c3 0xd20800). Main only; OSD = p135 (Instant names).
+- CNH: 0x4755fe (Cross Process tail, 7 bytes `mov (16,sp),a0; mov (12,sp),a1; mov (12,a0),a0`) -> jmp CNH: keys 0x0101006b / 0x0102006b
+  copy the chosen hue list (immediate or interpolated) to sp+72 and add [0,0,0,-4,-5,0]; then the replaced 3 instructions, jmp 0x475605.
+  Hue immediate 0x47551c back to stock 0x5c1344 (else the delta would count twice on the immediate path).
+- ET3L: 0x475615 (`cmp 0x01010077,a2`, 6 bytes) -> jmp ET3L: key 0x0101006d -> sat ZERO6 + hue [0,0,0,5,5,0] -> 0x475659 (list setter
+  0x475108); else the replaced cmp and jmp 0x47561b.
+- **Split ETERNA probe, usable either way:** pass 1 keeps p135's sat 0x37ced4 [-17,-17,-21,-1,-1,-21] + gain 191; its hue 0x37cee0 ->
+  zeros; pass 2 carries the hue. Reading: chroma ~0.65 x PROVIA = pass 1 acts; blue / cyan ~+8 deg vs p135 = pass 2 acts; both = full
+  recipe; neither = colour set elsewhere (then also check that p135/p136 really were flashed).
+- Checks [V]: emulator t_et136 (both passes, 8 keys x flags 0/2 x stage 0/0x40): only ETERNA's pass-1 hue (-> 0) and pass-2 hue (->
+  [0,0,0,5,5,0]) differ from p135; t_cnh136: C.NEG I/II interpolated list [7,-3,11,20,-9,4] -> [7,-3,11,16,-14,4], source list
+  untouched, call returns; t_cal133 identical to p135 (44 lines); main diff = the 5 listed edits only.
+- Test: indoor like test pictures 35/36 - PROVIA 200 (reference), C.NEG 200, ETERNA 200, same framing, a blue object in frame.
+
+## p136 RESULT [H, 2026-12-13 13:51]: camera locks -> cause and p137
+- **Cause [V segment table main 0x59d4]:** p136's hook code sat at 0xd20800, past the end of loaded segment 3 (0x63efe0..0xd207e0), so
+  the camera jumped into unloaded memory. The emulator loads the whole file, so it could not see this. (The p90 C.NEG own case at
+  0xd20790..0xd207e0 was inside, but it never ran on the camera.)
+- **p137** = p136 with fix code at seg2 tail **0x623600** (178 bytes; seg2 ends 0x6237e0, frame .c2 ends 0x6235cc, p135 etfix at 0x623780).
+  Builders now assert every edit lies inside a loaded segment; whole-image check vs stock: 30030 changed bytes, 0 outside segments.
+  SHA 613357b50a37844a6c3e96e1ec91a98307cf03f917af42e4e204cd87a20ba0e1 (zip fadba213...). Emulator: colour passes identical to p136,
+  t_cnh136 OK, keyed suite identical to p135. Test as for p136.
+
+## p137 RESULT [H, 2026-12-13 15:09-15:11 camera time, test pictures 37] - no lock; colour unchanged
+- 1-3 indoor (1/50 f/3.5), 4-6 outdoor (1/320 f/8, the round-8..12 view): PROVIA, C.NEG (Cross Process), ETERNA (Dramatic Tone), ISO 200.
+- Sky vs PROVIA (upper / lower band): ETERNA 0.87x +5.1 deg / 0.95x +5.1 (round 12 on p132: 0.84x +4.5 / 0.87x +7.1); C.NEG 0.58x -2.8 /
+  0.44x +4.6 (r12 0.53x -3.2 / 0.37x +8.2) -> **no change from p132 for either look**. Indoor ETERNA 0.88x (light moved between frames).
+- User: p136 locked **in live view** -> the 0x47517a / 0x47560f colour code (where p136's unloaded hook sat) runs for the live-view
+  picture; saved photos take their colour from elsewhere.
+
+## ETERNA's real still colour [V objdump + emulator, 2026-12-13]
+- Still setup 0x4374xx ends with `call 0x469e53` (0x43751b). 0x469e53: keys 0x0101006d / 0x0102006d (Dramatic Tone I/II = ETERNA /
+  ETERNA blk) -> x = ctx+1028 (u16, from the shot record +270 / +288), table struct {x; gain base 0x5c147e (294,294); gain factor
+  0x5c1482 (384,384 @x0; 256,256 @x1); x-range 0x5c1380 (256, 1536); sat 0x5c1384 [x0: -28,2,0,-7,0,-20 | x1: 0,2,0,0,0,0]; hue 0x5c139c
+  [-2,5,0,0,0,0 | same]} -> interpolator 0x434189 -> lists 0x475108 and gain 0x47640b (same 0x4763bc scale as the keyed path). Partial
+  Color I-III (0x7a) have their own branch 0x46a0bd. Called last, so it overrides 0x47517a for those keys. Each table address is read only
+  there. Emulator (callAt 0x437519 -> 0x437522, t_dr138.mjs): p137 ETERNA = gain 441 (x <= 256) .. 294 (x >= 1536). Measured 0.87x PROVIA
+  sky -> x >= 1536 most likely (with ~0.86 extra attenuation from Dramatic's own processing).
+- C.NEG: no 0x6b compare anywhere else in code; its still colour source is still open (gain via 0x37cea0 works on stills, every hue-list
+  route has not).
+
+## Build p138 (on p137) - SHA 01555680569354444c29e1c4573d72a6cf5806bc27504f3a4a11da1b8b8985a0 (zip 2ed5e607...), NOT camera-tested
+Builder workspace/p138/build_p138.py (segment-checked, 60 bytes of data): Dramatic tables x-independent = ETERNA: sat [-12,-12,-16,-1,
+-1,-16], hue [-2,5,0,5,5,0] (stock + C/B +5 = sky about -7 deg), gain base 225 with factor 256 (expected about 0.66x PROVIA sky, 0.60x warm,
+if x >= 1536 as assumed). ETERNA blk shares the tables (mono, no visible effect expected). Emulator: t_dr138 all x -> the same lists,
+gain 225; live-view passes (t_et136) = p137; keyed suite = p135.
+
+## p138 RESULT [H, 2026-12-13 15:52 camera time, test pictures 38] - **ETERNA fixed**
+- 3 frames, outdoor view, 1/320 f/7.1 ISO 200: PROVIA, ETERNA (Dramatic Tone), ETERNA blk (Dramatic Tone II).
+- ETERNA vs PROVIA sky: **0.63x / 0.66x** (p137 0.87x / 0.95x; target ~0.65), hue +0.2 / +3.6 deg (p137 +5.1 / +5.1; target ~ -2).
+  Ground (vs PROVIA): orange/yellow 0.65x (-7 deg), red 0.62x, green 0.78x, blue 0.42x; ground luma 34 vs 25 (ETERNA's lifted tone).
+  ETERNA blk: still neutral mono (sky chroma 0.0), unchanged. So the 0x469e53 table is ETERNA's still colour and x >= 1536 holds.
+- Left open: C.NEG still colour path; the full outdoor calibration round on the final build.
+
+## C.NEG route probe p139 (on p138) - SHA 1bff9169748bdeacdd2a394193990f28e0a060b6d5550e97aabc9024105c5023 (zip 55fe5e2e...) [2026-12-13]
+- Lead [V objdump]: 0x47517a with ctx+956 (override object) set takes fixed lists 0x5c11f0/0x5c11fc (ctx+1051 set) or 0x5c11d8/0x5c11e4 and
+  jumps straight to the setter 0x475607 - past the CNH hook at 0x4755fe; 0x47644f then takes the gain from the override object (+24/+26).
+- Probe: blob at 0x623600 rebuilt (fix139.s, 226 bytes): CNH delta = hue +30 all sectors; new OVH at 0x4751ab (8 bytes -> jmp + 3 nop)
+  gives C.NEG I/II sat -50 on the override route. Emulator t_ov139: C.NEG normal route hue 28,35,30,30,30,30; override route sat -50 x6;
+  PROVIA / ETERNA / PRO Neg Hi identical to p138 on both routes.
+- Reading: C.NEG photo hue-turned = normal route (CNH works; the p137 delta was too small to see); grey = override route; unchanged =
+  these lists are not C.NEG's still colour at all. Test only; reflash p138 afterwards.
+
+## p139 probe RESULT [H, 2026-12-13 16:00-16:01 camera time, test pictures 39] - C.NEG route found
+- PROVIA 200 + C.NEG 200, outdoor view. C.NEG sky turned teal-cyan, trees pink (hue +30 marker), not grey: **the CNH route (Cross
+  Process tail 0x4755fe) sets C.NEG's still hue; the override route is not used.** Sky vs PROVIA: upper 0.91x -20.2 deg (p137 -2.8),
+  lower 0.58x -15.2 deg (p137 +4.6) -> about 0.6 deg per hue unit in the sky (+units = lower angle). The p137 delta (-4/-5) was
+  real but only ~+3 deg, inside the day-to-day noise.
+
+## Build p140 (on p138) - SHA 3c23c8125c62e0c7006cb08d8822c1ba478c224c1754e6173f79d1421da2c6ff (zip 6c1f214e...), NOT camera-tested
+- Builder workspace/p140/build_p140.py: only CND (0x62368e, in the p137 blob) [0,0,0,-4,-5,0] -> [0,0,0,-12,-14,0] = about +8 deg
+  on the sky (round 11/12: C.NEG sky -8 deg from the Fuji target). No probe code (0x4751ab stock). ETERNA = p138.
+- Emulator: t_cnh136 interpolated list [7,-3,11,20,-9,4] -> [7,-3,11,8,-23,4]; immediate route -> [-2,5,0,-12,-14,0]; PROVIA / override
+  route unchanged; t_dr138 ETERNA unchanged.
+
+## p140 RESULT [H, 2026-12-13 16:05-16:06 camera time, test pictures 40] - **C.NEG fixed**, ETERNA confirmed
+- PROVIA 200, C.NEG 200, ETERNA 200, outdoor view. C.NEG sky vs PROVIA: upper 0.57x **+1.6 deg** (p137 -2.8), lower 0.45x +13.9 (p137
+  +4.6): the teal is gone (pale blue sky); target about +4..+5 upper (round 12 -3.2 with camera - target -7.6) -> ~3 deg short, inside the
+  day-to-day noise, left as is until the full round. Ground orange 0.43x, +22 deg (C.NEG's muted olive foliage, C/B delta does not touch it).
+- ETERNA repeat: sky 0.64x / 0.76x, +0.8 / +1.8 deg; ground orange 0.67x -4 deg (p138: 0.63x / 0.66x) -> stable.
+- Colour-path work done: both looks now follow their tables on saved photos. Next: full outdoor calibration round on p140.
